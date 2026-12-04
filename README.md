@@ -40,8 +40,8 @@ secret `GMAIL_TOKEN_JSON`.
 
 ## Render rules
 
-- Band texture `design_handoff_lower_thirds/band.png` at y = 880–1080.
-- Text: Source Serif 4 Bold, `#1b2a33`, left at x = 88, 58px, **max 2 lines**, cut off with "..." at a word boundary.
+- Plain white band at y = 880–1080 (the rest of the 1920×1080 PNG is transparent).
+- Text: Source Serif 4 Bold, charcoal `#333333`, left at x = 88, 58px, **max 2 lines**, cut off with "..." at a word boundary.
 - Slide 1 (title): single line at 79px, matching `reference/01.png`.
 - Output files are `01.png`, `02.png`, … in slide order (Slide1, Slide2 … Slide10 — numeric, not alphabetical).
 

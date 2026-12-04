@@ -22,7 +22,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 FONT = HERE / "fonts" / "SourceSerif4-Bold.ttf"
-BAND = HERE / "design_handoff_lower_thirds" / "band.png"
 
 W, H = 1920, 1080
 BAND_Y = 880
@@ -31,7 +30,9 @@ LEFT = 88
 MAX_W = W - 2 * LEFT
 SIZE = 58
 MAX_LINES = 2
-COLOR = (0x1B, 0x2A, 0x33, 255)
+# Plain white strip with charcoal text (the textured band.png look was dropped Dec 2026).
+BAND_COLOR = (255, 255, 255, 255)
+COLOR = (0x33, 0x33, 0x33, 255)
 # Slide 1 (sermon title) matches the larger single-line title in reference/01.png.
 TITLE_SIZE = 79
 TITLE_BASELINE = 998
@@ -267,16 +268,13 @@ def build(texts, out, zip_name=None):
     """Render texts (slide 1 = title) to out/01.png ... and optionally zip them."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    band = Image.open(BAND).convert("RGBA").resize((W, H - BAND_Y))
+    band = Image.new("RGBA", (W, H - BAND_Y), BAND_COLOR)
     pad = max(2, len(str(len(texts))))
     names = []
     for i, t in enumerate(texts, 1):
         img, lines = render(t, band, title=(i == 1))
         name = f"{i:0{pad}d}.png"
-        # Reduce to 256 colours (looks identical) but save as a normal RGBA PNG:
-        # ~230 KB instead of ~560 KB, so long sermons fit under Gmail's 25 MB limit.
-        # Palette PNGs came through blank on the stream team's iPhone (Oct 24).
-        img = img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA")
+        # Plain RGBA PNG (palette PNGs came through blank on the stream team's iPhone, Oct 24).
         img.save(out / name, optimize=True)
         names.append(name)
         print(name, "|", " / ".join(lines))
